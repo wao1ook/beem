@@ -6,6 +6,7 @@ namespace Emanate\BeemSms;
 
 use Emanate\BeemSms\Contracts\Validator;
 use Emanate\BeemSms\Http\Middleware\VerifyBeemCallback;
+use Emanate\BeemSms\Http\Middleware\VerifyMulticountryCallback;
 use Illuminate\Support\ServiceProvider;
 
 final class BeemSmsServiceProvider extends ServiceProvider
@@ -70,12 +71,16 @@ final class BeemSmsServiceProvider extends ServiceProvider
      */
     protected function registerInboundRoute(): void
     {
-        if ( ! config('beem.two_way.enabled', false)) {
-            return;
+        if (config('beem.two_way.enabled', false)) {
+            $this->app['router']
+                ->middleware(VerifyBeemCallback::class)
+                ->group(__DIR__ . '/../routes/beem.php');
         }
 
-        $this->app['router']
-            ->middleware(VerifyBeemCallback::class)
-            ->group(__DIR__ . '/../routes/beem.php');
+        if (config('beem.multicountry.callback.enabled', false)) {
+            $this->app['router']
+                ->middleware(VerifyMulticountryCallback::class)
+                ->group(__DIR__ . '/../routes/multicountry.php');
+        }
     }
 }

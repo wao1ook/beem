@@ -1,10 +1,17 @@
 {
     "name": "emanate/beem",
-    "description": "Refactoring way of sending SMS",
+    "description": "Laravel package for the Beem Africa SMS, Two-Way SMS, OTP and Multicountry SMS APIs",
     "keywords": [
         "emanate",
         "laravel",
-        "beem-sms"
+        "beem",
+        "beem-africa",
+        "beem-sms",
+        "sms",
+        "bulk-sms",
+        "two-way-sms",
+        "otp",
+        "tanzania"
     ],
     "homepage": "https://github.com/wao1ook/beem",
     "license": "MIT",

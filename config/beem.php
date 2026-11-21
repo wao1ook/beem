@@ -89,7 +89,8 @@ return [
 
         /*
          * Optional dedicated token for the callback, checked against the Authorization
-         * header. When empty, the access token and then the API key and secret are used.
+         * header or a ?token= query parameter on the callback URL. When empty, the access
+         * token and then the API key and secret are checked against the Authorization header.
          */
         'token' => env('BEEM_TWO_WAY_TOKEN'),
     ],
@@ -124,5 +125,27 @@ return [
             'BEEM_MULTICOUNTRY_BALANCE_URL',
             'https://www.blsmsgw.com/portal/api/userAccountBalance'
         ),
+
+        /*
+         * Callback for inbound messages and delivery reports. The platform POSTs both to
+         * one URL: Beem support registers it for inbound messages, and it can be passed
+         * per message to deliveryReport() for DLRs. Listen for the
+         * MulticountryInboundSmsReceived and MulticountryDeliveryReportReceived events.
+         */
+        'callback' => [
+            'enabled' => env('BEEM_MULTICOUNTRY_CALLBACK_ENABLED', false),
+
+            'path' => env('BEEM_MULTICOUNTRY_CALLBACK_PATH', 'beem/multicountry'),
+
+            'middleware' => ['api'],
+
+            /*
+             * The platform sends no credentials, so a shared secret is carried in the
+             * callback URL as ?token=... Requests without it are rejected with a 401.
+             */
+            'verify_token' => true,
+
+            'token' => env('BEEM_MULTICOUNTRY_CALLBACK_TOKEN'),
+        ],
     ],
 ];

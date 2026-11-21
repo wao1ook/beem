@@ -17,7 +17,10 @@ use Symfony\Component\HttpFoundation\Response;
  *
  *  - HTTP Basic auth carrying the API key and secret
  *  - an Authorization header equal to the configured access token
- *  - an Authorization header equal to a dedicated callback token
+ *  - an Authorization header, or a `token` query parameter, equal to a dedicated callback token
+ *
+ * The query parameter is accepted for the dedicated token only, never for the API
+ * secret or access token, so those never end up in a URL or an access log.
  *
  * @see https://docs.beem.africa/guides/two-way-sms/security
  */
@@ -48,8 +51,13 @@ class VerifyBeemCallback
 
         $callbackToken = config('beem.two_way.token');
 
-        if (is_string($callbackToken) && $callbackToken !== '' && $this->matches($header, $callbackToken)) {
-            return true;
+        if (is_string($callbackToken) && $callbackToken !== '') {
+            // Beem does not document whether it sends any credentials on the callback,
+            // so the dedicated token may also be carried in the callback URL itself.
+            if ($this->matches($header, $callbackToken)
+                || $this->matches((string) $request->query('token', ''), $callbackToken)) {
+                return true;
+            }
         }
 
         $accessToken = config('beem.access_token');

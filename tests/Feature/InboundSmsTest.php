@@ -78,6 +78,25 @@ class InboundSmsTest extends TestCase
             ->assertOk();
     }
 
+    public function testADedicatedCallbackTokenIsAcceptedInTheQueryString(): void
+    {
+        config()->set('beem.two_way.token', 'callback-token');
+
+        $this->postJson('beem/inbound?token=callback-token', $this->payload)->assertOk();
+    }
+
+    public function testTheWrongQueryTokenIsRejected(): void
+    {
+        config()->set('beem.two_way.token', 'callback-token');
+
+        $this->postJson('beem/inbound?token=wrong', $this->payload)->assertStatus(401);
+    }
+
+    public function testTheApiSecretIsNotAcceptedInTheQueryString(): void
+    {
+        $this->postJson('beem/inbound?token=test-secret-key', $this->payload)->assertStatus(401);
+    }
+
     public function testABearerPrefixIsTolerated(): void
     {
         config()->set('beem.two_way.token', 'callback-token');

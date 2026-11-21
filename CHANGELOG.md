@@ -2,6 +2,34 @@
 
 All notable changes to `beem` will be documented in this file.
 
+## Unreleased (v1.1.0)
+
+### Added
+
+- Multicountry SMS callback route. Inbound messages dispatch `MulticountryInboundSmsReceived`, and delivery reports dispatch `MulticountryDeliveryReportReceived`. The route is protected by a token in the callback URL.
+- `MulticountryDeliveryReport` with `STATUS_*` constants (1–11), `statusText()`, `isDelivered()`, `isUndeliverable()` and `isFinal()`.
+- The Two-Way SMS callback accepts the dedicated `BEEM_TWO_WAY_TOKEN` as a `?token=` query parameter, because Beem does not document which credentials it sends.
+
+### Changed
+
+- README rewritten, with requirements, a contents list and a full `.env` reference.
+- Composer description and keywords updated.
+- Issue template links point to `wao1ook/beem`.
+
+## v1.0 - 2026-10-29
+
+### Added
+
+- Full SMS API coverage: scheduling, encoding, delivery reports, sender names and templates.
+- Access token authentication.
+- Multicountry SMS support.
+- OTP support.
+- Two-Way SMS inbound callbacks.
+
+### Changed
+
+- Requires PHP 8.2 or later and Laravel 12 or 13.
+
 ## v0.1.3 - 2022-11-21
 
 ### What's Changed
